@@ -1,15 +1,34 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from 'react';
+import {Header} from './components/Header.jsx';
+import {ProductGrid} from './components/ProductGrid.jsx'
 
-function App() {
-  const [data, setData] = useState("");
+export default function App() {
+  const [products, setProducts] = useState(null);
 
   useEffect(() => {
-    fetch("/api")
-        .then(res => res.json())
-        .then(data => setData(data.message));
+    fetch('/api/products')
+      .then(response => response.json())
+      .then(data => setProducts(data))
+      .then(() => console.log(products));
   }, []);
 
-  return <h1>{data}</h1>;
+  return (
+    <>
+      <Header/>
+      <main>
+        {products ? (<ProductGrid products={products} onProductClick={handleProductClick}/>) : (<p> Products Loading...</p>)}
+      </main>
+    </>
+  );
 }
 
-export default App;
+function handleProductClick(id) {
+  try {
+    fetch(`/api/products/${id}`)
+      .then(response => response.json())
+      .then((data) => console.log(data));
+  } catch (error) {
+    console.error("Error fetching product: ", error.message);
+    return null;
+  }
+}

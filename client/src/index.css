@@ -95,6 +95,50 @@ p {
   margin: 0;
 }
 
+.main-header {
+  display: flex;
+  border: 1px solid blue;
+  justify-content: space-around;
+}
+
+.main-header h2 {
+  border: 1px solid orange;
+}
+
+.category-nav ul {
+  display: flex;
+  border: 1px solid green;
+  gap: 20px;
+  list-style: none;
+}
+
+.products-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 15px;
+  border: 1px solid red;
+}
+
+.product-card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.product-card-image {
+  width: 140px;
+  height: 180px;
+}
+
+.product-card-name {
+  font-weight: bold;
+}
+
+.product-card-price {
+  color: #08060d;
+}
+
 code,
 .counter {
   font-family: var(--mono);
