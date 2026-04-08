@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import {initDB} from "./db/index.js";
+import {initDB} from "./db/db-init.js";
 
 const app = express();
 app.use(cors());
@@ -38,7 +38,7 @@ app.get('/api/products/:id', async (req, res) => {
 app.get('/api/categories/:categoryId/products', async (req, res) => {
   try {
     const { categoryId } = req.params;
-    const products = await db.all('SELECT * FROM products WHERE categoryId = :categoryId', {
+    const products = await db.all('SELECT * FROM products WHERE category_id = :categoryId', {
       ':categoryId': categoryId
     });
 

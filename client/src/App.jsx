@@ -1,34 +1,19 @@
-import {useEffect, useState} from 'react';
 import {Header} from './components/Header.jsx';
-import {ProductGrid} from './components/ProductGrid.jsx'
+import {Route, Routes} from "react-router-dom";
+import HomePage from "./components/HomePage.jsx";
+import ProductPage from "./components/ProductPage.jsx";
+import CategoryPage from "./components/CategoryPage.jsx";
 
 export default function App() {
-  const [products, setProducts] = useState(null);
-
-  useEffect(() => {
-    fetch('/api/products')
-      .then(response => response.json())
-      .then(data => setProducts(data))
-      .then(() => console.log(products));
-  }, []);
-
   return (
     <>
       <Header/>
-      <main>
-        {products ? (<ProductGrid products={products} onProductClick={handleProductClick}/>) : (<p> Products Loading...</p>)}
-      </main>
+      <Routes>
+        <Route path='/' element={<HomePage />} />
+        <Route path='/product/:id' element={<ProductPage />} />
+        <Route path='/category/:category' element={<CategoryPage />} />
+        <Route />
+      </Routes>
     </>
   );
-}
-
-function handleProductClick(id) {
-  try {
-    fetch(`/api/products/${id}`)
-      .then(response => response.json())
-      .then((data) => console.log(data));
-  } catch (error) {
-    console.error("Error fetching product: ", error.message);
-    return null;
-  }
 }

@@ -29,19 +29,18 @@ export async function initDB() {
 
   await db.exec(`
       INSERT OR IGNORE INTO categories (name)
-      values ('Clothing'),
-             ('Electronics'),
-             ('Home'),
-             ('Books'),
-             ('Sports')
+      values ('Hardcover'),
+             ('Softcover'),
+             ('eBooks'),
+             ('AudioBooks')
   `);
 
   await db.exec(`
       INSERT OR IGNORE INTO products (name, price, image, category_id)
-      values ('Book1', 19.99, '/book1.jpg', 4),
-             ('Book2', 999.99, '/book2.jpg', 4),
-             ('Book3', 49.99, '/book3.jpg', 4),
-             ('Book4', 14.99, '/book4.jpg', 4),
+      values ('Book1', 19.99, '/book1.jpg', 1),
+             ('Book2', 999.99, '/book2.jpg', 1),
+             ('Book3', 49.99, '/book3.jpg', 2),
+             ('Book4', 14.99, '/book4.jpg', 3),
              ('Book5', 29.99, '/book5.jpg', 4);
   `);
   return db;
