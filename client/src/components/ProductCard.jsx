@@ -1,7 +1,11 @@
-export function ProductCard({product, onProductClick}) {
+import {Link} from "react-router-dom";
+
+export function ProductCard({product}) {
   return (
     <div className='product-card-container'>
-      <button><img className='product-card-image' src={product.image} alt={product.image} onClick={onProductClick}/></button>
+      <Link to={`/product/${product.id}`}>
+        <img className='product-card-image' src={product.image} alt={product.image}/>
+      </Link>
       <p className='product-card-name'>{product.name}</p>
       <p className='product-card-price'>${product.price}</p>
     </div>

@@ -1,8 +1,8 @@
 import {ProductCard} from "./ProductCard.jsx";
 
-export function ProductList({products, onProductClick}) {
+export function ProductList({products}) {
   const productsList = products.map(product => {
-    return <ProductCard key={product.id} product={product} onProductClick={() => onProductClick(product.id)}/>
+    return <ProductCard key={product.id} product={product} />
   });
   return (
     <div className='products-container'>

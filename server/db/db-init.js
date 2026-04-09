@@ -22,6 +22,9 @@ export async function initDB() {
           name        TEXT    NOT NULL UNIQUE,
           price       REAL    NOT NULL,
           image       TEXT,
+          rating      INTEGER NOT NULL,
+          genre       TEXT NOT NULL,
+          description TEXT NOT NULL,
           category_id INTEGER NOT NULL,
           FOREIGN KEY (category_id) REFERENCES categories (id)
       );
@@ -36,12 +39,13 @@ export async function initDB() {
   `);
 
   await db.exec(`
-      INSERT OR IGNORE INTO products (name, price, image, category_id)
-      values ('Book1', 19.99, '/book1.jpg', 1),
-             ('Book2', 999.99, '/book2.jpg', 1),
-             ('Book3', 49.99, '/book3.jpg', 2),
-             ('Book4', 14.99, '/book4.jpg', 3),
-             ('Book5', 29.99, '/book5.jpg', 4);
+      INSERT OR IGNORE INTO products (name, price, image, rating, genre, description, category_id)
+      VALUES
+          ('Book1', 19.99, '/book1.jpg', (ABS(RANDOM()) % 5) + 1, 'Romance', 'desc', 1),
+          ('Book2', 99.99, '/book2.jpg', (ABS(RANDOM()) % 5) + 1, 'Thriller', 'desc', 1),
+          ('Book3', 49.99, '/book3.jpg', (ABS(RANDOM()) % 5) + 1, 'Fantasy', 'desc', 2),
+          ('Book4', 14.99, '/book4.jpg', (ABS(RANDOM()) % 5) + 1, 'History', 'desc', 3),
+          ('Book5', 29.99, '/book5.jpg', (ABS(RANDOM()) % 5) + 1, 'Comedy', 'desc', 4);
   `);
   return db;
 }

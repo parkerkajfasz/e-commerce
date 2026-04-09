@@ -1,18 +1,27 @@
 import {Header} from './components/Header.jsx';
 import {Route, Routes} from "react-router-dom";
-import HomePage from "./components/HomePage.jsx";
-import ProductPage from "./components/ProductPage.jsx";
-import CategoryPage from "./components/CategoryPage.jsx";
+import HomeView from "./components/HomeView.jsx";
+import ProductView from "./components/ProductView.jsx";
+import CategoryView from "./components/CategoryView.jsx";
+import {useState} from "react";
+import ShoppingCartView from "./components/ShoppingCartView.jsx";
 
 export default function App() {
+  const [cart, setCart] = useState([]);
+
+  const handleAddToCartClick = (product) => {
+    console.log(product);
+    setCart(prevCart => [...prevCart, product])
+  }
+
   return (
     <>
-      <Header/>
+      <Header />
       <Routes>
-        <Route path='/' element={<HomePage />} />
-        <Route path='/product/:id' element={<ProductPage />} />
-        <Route path='/category/:category' element={<CategoryPage />} />
-        <Route />
+        <Route path='/' element={<HomeView />} />
+        <Route path='/product/:id' element={<ProductView handleAddToCartClick={handleAddToCartClick}/>} />
+        <Route path='/category/:category' element={<CategoryView />} />
+        <Route path='/shopping-cart' element={<ShoppingCartView cartItems={cart}/>} />
       </Routes>
     </>
   );
