@@ -1,12 +1,12 @@
 export default function ShoppingCartView({cartItems}) {
   const cartItemsList = cartItems.map(cartItem => {
     return (
-      <div>
-        <h3>{cartItem.name}</h3>
-        <ul>
-          <li>{cartItem.price}</li>
-          <li>{cartItem.genre}</li>
-        </ul>
+      <div className='cart-item-container'>
+        <img className='cart-item-image' src={cartItem.image} alt={cartItem.image}/>
+        <div className='cart-item-desc'>
+          <h2>{cartItem.name}</h2>
+          <h1>${cartItem.price}</h1>
+        </div>
       </div>
     )
   });
@@ -14,7 +14,7 @@ export default function ShoppingCartView({cartItems}) {
   if (cartItemsList.length > 0) {
     console.log(cartItemsList);
     return (
-      <div>
+      <div className='cart-view-container'>
         <h1>Your Items</h1>
         {cartItemsList}
       </div>
@@ -22,7 +22,7 @@ export default function ShoppingCartView({cartItems}) {
   }
 
   return (
-    <div>
+    <div className='cart-view-container'>
       <h1>Your cart is empty</h1>
     </div>
   )

@@ -49,9 +49,17 @@ app.get('/api/products/:id', async (req, res) => {
 app.get('/api/categories/:categoryId/products', async (req, res) => {
   try {
     const { categoryId } = req.params;
-    const products = await db.all('SELECT * FROM products WHERE category_id = :categoryId', {
-      ':categoryId': categoryId
-    });
+    const query = `
+        SELECT
+            p.*,
+            c.name AS category_name,
+            s.name AS sub_category_name
+        FROM products p
+                 JOIN categories c ON p.category_id = c.id
+                 JOIN sub_categories s ON p.sub_category_id = s.id
+        WHERE p.category_id = ?
+    `;
+    const products = await db.all(query, [categoryId]);
 
     if (!products) {
       return res.status(404).json({error: 'Category not found'});
@@ -67,6 +75,7 @@ app.get('/api/categories/:categoryId/products', async (req, res) => {
 app.get('/api/categories/:categoryId/sub-categories', async (req, res) => {
   try {
     const { categoryId } = req.params;
+
     const subCategories = await db.all(
       'SELECT * FROM sub_categories WHERE category_id = :categoryId', {
         ':categoryId': categoryId
@@ -87,11 +96,13 @@ app.get('/api/sub-categories/:subCategoryId/products', async (req, res) => {
   try {
     const { subCategoryId } = req.params;
 
-    const products = await db.all(
-      'SELECT * FROM products WHERE sub_category_id = :subCategoryId', {
-        ':subCategoryId': subCategoryId
-      }
-    );
+    const query = `
+      SELECT p.*, s.name AS sub_category_name
+      FROM products p
+      JOIN sub_categories s ON p.sub_category_id = s.id
+      WHERE p.sub_category_id = ?
+    `;
+    const products = await db.all(query, [subCategoryId]);
 
     if (!products) {
       return res.status(404).json({error: 'Sub-category not found'});

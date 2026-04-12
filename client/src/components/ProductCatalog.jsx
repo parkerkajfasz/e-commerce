@@ -65,7 +65,8 @@ export default function ProductCatalog({products, title, subcategoryId}) {
     return matchesBaseFilters && matchesSub;
   }) : [];
 
-  if (products) {
+  if (products && products.length > 0) {
+    const heading = subcategoryId ? "" : products[0].category_name;
     return (
       <main className='main-page-container'>
         <SidebarFilter
@@ -75,7 +76,7 @@ export default function ProductCatalog({products, title, subcategoryId}) {
           onRestoreDefaultFiltersClick={handleRestoreDefaultFiltersClick}
         />
         <div className='product-catalog-container'>
-          <h1>{title}</h1>
+          <h1>{heading}</h1>
           <div className='product-list-container'>
             <ProductList products={filteredProducts} />
           </div>

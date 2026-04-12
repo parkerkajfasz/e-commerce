@@ -27,12 +27,21 @@ export default function ProductView({handleAddToCartClick}) {
 
 function ProductItem({product, onAddToCartClick}) {
   return (
-    <div>
-      <p>{product.name}</p>
-      <p>{product.price}</p>
-      <p>{product.rating}</p>
-      <p>{product.genre}</p>
-      <button onClick={() => onAddToCartClick(product)}>Add to Cart</button>
+    <div className='product-view-container'>
+      <img className='product-view-image' src={product.image} alt={product.image}/>
+      <div className='product-info-container'>
+        <div>
+          <h1>{product.name}</h1>
+          <p>{product.description}</p>
+          <hr />
+          <p>Rating: {product.rating}</p>
+        </div>
+        <div>
+          <h1>${product.price}</h1>
+          <hr />
+          <button onClick={() => onAddToCartClick(product)}>Add to Cart</button>
+        </div>
+      </div>
     </div>
   )
 }
