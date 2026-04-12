@@ -6,15 +6,26 @@ const app = express();
 app.use(cors());
 
 const db = await initDB();
-const result = await db.all('SELECT * FROM products');
-console.log(result);
+const products = await db.all('SELECT * FROM products');
+const subCategories = await db.all('SELECT * FROM sub_categories');
+const categories = await db.all('SELECT * FROM categories');
+console.log(subCategories);
 
 app.get('/api', (req, res) => {
   res.json({message: 'Hello from backend!'});
 });
 
 app.get('/api/products', async (req, res) => {
-  const products = await db.all('SELECT * FROM products');
+  const query = `
+    SELECT 
+      p.*, 
+      c.name AS category_name, 
+      s.name AS sub_category_name 
+    FROM products p
+    JOIN categories c ON p.category_id = c.id
+    JOIN sub_categories s ON p.sub_category_id = s.id
+  `;
+  const products = await db.all(query);
   res.json(products);
 });
 
@@ -46,6 +57,45 @@ app.get('/api/categories/:categoryId/products', async (req, res) => {
       return res.status(404).json({error: 'Category not found'});
     }
 
+    res.json(products);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({error: 'Internal server error'});
+  }
+});
+
+app.get('/api/categories/:categoryId/sub-categories', async (req, res) => {
+  try {
+    const { categoryId } = req.params;
+    const subCategories = await db.all(
+      'SELECT * FROM sub_categories WHERE category_id = :categoryId', {
+        ':categoryId': categoryId
+      }
+    );
+
+    if (!subCategories) {
+      return res.status(404).json({error: 'Sub-category not found'});
+    }
+    res.json(subCategories);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({error: 'Internal server error'});
+  }
+});
+
+app.get('/api/sub-categories/:subCategoryId/products', async (req, res) => {
+  try {
+    const { subCategoryId } = req.params;
+
+    const products = await db.all(
+      'SELECT * FROM products WHERE sub_category_id = :subCategoryId', {
+        ':subCategoryId': subCategoryId
+      }
+    );
+
+    if (!products) {
+      return res.status(404).json({error: 'Sub-category not found'});
+    }
     res.json(products);
   } catch (error) {
     console.error(error);

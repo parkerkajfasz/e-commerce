@@ -1,13 +1,15 @@
 export const categoryTitleMap = {
-  hardcover: 'Hardcover Books',
-  softcover: 'Softcover Books',
-  ebooks: 'eBooks',
-  audiobooks: 'AudioBooks'
+  home: 'Home & Kitchen',
+  beauty: 'Beauty & Personal Care',
+  clothing: 'Clothing',
+  books: 'Books',
+  jewelry: 'Jewelry'
 }
 
 export const categoryIdMap = {
-  hardcover: 1,
-  softcover: 2,
-  ebooks: 3,
-  audiobooks: 4
+  home: 1,
+  beauty: 2,
+  clothing: 3,
+  books: 4,
+  jewelry: 5
 }

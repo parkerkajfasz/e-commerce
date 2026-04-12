@@ -21,6 +21,7 @@ export default function App() {
         <Route path='/' element={<HomeView />} />
         <Route path='/product/:id' element={<ProductView handleAddToCartClick={handleAddToCartClick}/>} />
         <Route path='/category/:category' element={<CategoryView />} />
+        <Route path='/category/:category/subcategory/:subcategoryId' element={<CategoryView />} />
         <Route path='/shopping-cart' element={<ShoppingCartView cartItems={cart}/>} />
       </Routes>
     </>

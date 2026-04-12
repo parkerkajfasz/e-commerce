@@ -2,7 +2,7 @@ import {useState} from "react";
 import SidebarFilter from "./SidebarFilter.jsx";
 import {ProductList} from "./ProductList.jsx";
 
-export default function ProductCatalog({products, title}) {
+export default function ProductCatalog({products, title, subcategoryId}) {
   const [filters, setFilters] = useState({
     minRating: 0,
     minPrice: 0,
@@ -58,37 +58,37 @@ export default function ProductCatalog({products, title}) {
   }
 
   const filteredProducts = products ? products.filter(product => {
-    return product.rating >= filters.minRating &&
-           product.price >= filters.minPrice &&
-           product.price <= filters.maxPrice &&
-           (product.genre === filters.genre || filters.genre === "")
+    const matchesBaseFilters = product.rating >= filters.minRating &&
+      product.price >= filters.minPrice && product.price <= filters.maxPrice;
+
+    const matchesSub = !subcategoryId || product.sub_category_id === parseInt(subcategoryId);
+    return matchesBaseFilters && matchesSub;
   }) : [];
 
   if (products) {
     return (
-      <div className='category-page-container'>
+      <main className='main-page-container'>
         <SidebarFilter
           onRatingFilterClick={handleRatingFilterClick}
           onPriceFilterClick={handlePriceFilterClick}
           onGenreFilterClick={handleGenreFilterClick}
           onRestoreDefaultFiltersClick={handleRestoreDefaultFiltersClick}
         />
-        <div>
-          <h2>{title}</h2>
-          <div>
+        <div className='product-catalog-container'>
+          <h1>{title}</h1>
+          <div className='product-list-container'>
             <ProductList products={filteredProducts} />
           </div>
         </div>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className='category-page-container'>
-      <div>
-        <h2>{title}</h2>
-        <p>Products loading...</p>
+    <main className='main-page-container'>
+      <div className='product-catalog-container'>
+          <p>Products loading...</p>
       </div>
-    </div>
+    </main>
   )
 }
