@@ -41,7 +41,7 @@ export async function initDB() {
 
   await db.exec(`
       INSERT INTO categories (name)
-      VALUES ('Home & Kitchen'), ('Beauty & Personal Care'), ('Clothing'), ('Books'), ('Jewelry');
+      VALUES ('Home'), ('Beauty'), ('Clothing'), ('Books'), ('Jewelry');
   `);
 
   await db.exec(`

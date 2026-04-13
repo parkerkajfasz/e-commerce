@@ -2,7 +2,7 @@ import {useState} from "react";
 import SidebarFilter from "./SidebarFilter.jsx";
 import {ProductList} from "./ProductList.jsx";
 
-export default function ProductCatalog({products, title, subcategoryId}) {
+export default function ProductCatalog({products, subcategoryId}) {
   const [filters, setFilters] = useState({
     minRating: 0,
     minPrice: 0,

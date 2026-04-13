@@ -46,9 +46,10 @@ app.get('/api/products/:id', async (req, res) => {
   }
 });
 
-app.get('/api/categories/:categoryId/products', async (req, res) => {
+app.get('/api/categories/:categoryName/products', async (req, res) => {
   try {
-    const { categoryId } = req.params;
+    const { categoryName } = req.params;
+
     const query = `
         SELECT
             p.*,
@@ -57,9 +58,10 @@ app.get('/api/categories/:categoryId/products', async (req, res) => {
         FROM products p
                  JOIN categories c ON p.category_id = c.id
                  JOIN sub_categories s ON p.sub_category_id = s.id
-        WHERE p.category_id = ?
+        WHERE c.name = ? COLLATE NOCASE
     `;
-    const products = await db.all(query, [categoryId]);
+
+    const products = await db.all(query, [categoryName]);
 
     if (!products) {
       return res.status(404).json({error: 'Category not found'});
@@ -72,20 +74,20 @@ app.get('/api/categories/:categoryId/products', async (req, res) => {
   }
 });
 
-app.get('/api/categories/:categoryId/sub-categories', async (req, res) => {
+app.get('/api/categories/:categoryName/sub-categories', async (req, res) => {
   try {
-    const { categoryId } = req.params;
+    const { categoryName } = req.params;
+    const query = `
+      SELECT s.* FROM sub_categories s
+      JOIN categories c ON s.category_id = c.id
+      WHERE c.name = ? COLLATE NOCASE
+    `;
 
-    const subCategories = await db.all(
-      'SELECT * FROM sub_categories WHERE category_id = :categoryId', {
-        ':categoryId': categoryId
-      }
-    );
-
-    if (!subCategories) {
+    const subcategories = await db.all(query, [categoryName]);
+    if (!subcategories) {
       return res.status(404).json({error: 'Sub-category not found'});
     }
-    res.json(subCategories);
+    res.json(subcategories);
   } catch (error) {
     console.error(error);
     res.status(500).json({error: 'Internal server error'});

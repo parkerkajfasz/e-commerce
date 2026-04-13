@@ -6,7 +6,7 @@ export default function SubHeader({subCategories, category}) {
   if (subCategories) {
     subCategoryLinks = subCategories.map(subCategory => {
       return (
-        <li>
+        <li key={subCategory.id}>
           <Link to={`/category/${category}/subcategory/${subCategory.id}`}>{subCategory.name}</Link>
         </li>
       )

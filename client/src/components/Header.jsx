@@ -22,11 +22,15 @@ export function Header() {
             <Link to="/category/jewelry">Jewelry</Link>
           </li>
           <li>
+            <Link to="/orders">Orders</Link>
+          </li>
+          <li>
             <Link to="/shopping-cart">
               <img className="cart-image" src='/shopping-cart.svg' alt="Cart" />
             </Link>
           </li>
         </ul>
+
       </nav>
     </header>
   )
