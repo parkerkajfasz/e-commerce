@@ -1,12 +1,15 @@
 import {ProductCard} from "./ProductCard.jsx";
 
 export function ProductList({products}) {
-  const productList = products.map(product => {
-    return <ProductCard key={product.id} product={product} />
-  });
+  if (products.length === 0) {
+    return (
+      <p>No products found</p>
+    )
+  }
+
   return (
     <div className='product-list-container'>
-      {productList}
+      {products.map(product => <ProductCard key={product.id} product={product} />)}
     </div>
   )
 }

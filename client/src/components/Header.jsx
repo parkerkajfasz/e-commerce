@@ -30,7 +30,6 @@ export function Header() {
             </Link>
           </li>
         </ul>
-
       </nav>
     </header>
   )

@@ -3,25 +3,22 @@ import {useEffect, useState} from "react";
 
 export default function ProductView({handleAddToCartClick}) {
   const { id } = useParams();
-  const [product, setProduct] = useState(null);
-
+  const [product, setProduct] = useState([]);
 
   useEffect(() => {
     fetch(`/api/products/${id}`)
       .then(response => response.json())
-      .then(data => {
-        setProduct(data);
-        console.log(product);
-      })
+      .then(data => setProduct(data));
   }, []);
 
-  if (product) {
+  if (product.length === 0) {
     return (
-      <ProductItem product={product} onAddToCartClick={handleAddToCartClick}/>
+      <p>Product loading...</p>
     )
   }
+
   return (
-    <p>Product loading...</p>
+    <ProductItem product={product} onAddToCartClick={handleAddToCartClick}/>
   )
 }
 

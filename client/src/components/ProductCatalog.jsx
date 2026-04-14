@@ -7,45 +7,24 @@ export default function ProductCatalog({products, subcategoryId}) {
     minRating: 0,
     minPrice: 0,
     maxPrice: Infinity,
-    genre: ""
   });
 
   /**
    * If selected filter is already set, that means its "on" and needs to be toggled "off" (reset to its default value)
    */
   const handleRatingFilterClick = (minRating) => {
-    setFilters({
-      ...filters,
-      minRating: minRating === filters.minRating ? 0 : minRating
-    });
-    // setFilters(prevFilters => ({
-    //   ...prevFilters,
-    //   minRating: minRating === prevFilters.minRating ? 0 : minRating
-    // }));
+    setFilters(prevFilters => ({
+      ...prevFilters,
+      minRating: minRating === prevFilters.minRating ? 0 : minRating
+    }));
   };
 
   const handlePriceFilterClick = (minPrice, maxPrice) => {
-    setFilters({
-      ...filters,
-      minPrice: minPrice === filters.minPrice ? 0 : minPrice,
-      maxPrice: maxPrice === filters.maxPrice ? Infinity : maxPrice
-    })
-    // setFilters(prevFilters => ({
-    //   ...prevFilters,
-    //   minPrice: minPrice === prevFilters.minPrice ? 0 : minPrice,
-    //   maxPrice: maxPrice === prevFilters.maxPrice ? Infinity : maxPrice
-    // }));
-  }
-
-  const handleGenreFilterClick = (genre) => {
-    setFilters({
-      ...filters,
-      genre: genre === filters.genre ? "" : genre
-    });
-    // setFilters(prevFilters => ({
-    //   ...prevFilters,
-    //   genre: genre === prevFilters.genre ? "" : genre
-    // }));
+    setFilters(prevFilters => ({
+      ...prevFilters,
+      minPrice: minPrice === prevFilters.minPrice ? 0 : minPrice,
+      maxPrice: maxPrice === prevFilters.maxPrice ? Infinity : maxPrice
+    }));
   }
 
   const handleRestoreDefaultFiltersClick = () => {
@@ -53,7 +32,6 @@ export default function ProductCatalog({products, subcategoryId}) {
       minRating: 0,
       minPrice: 0,
       maxPrice: Infinity,
-      genre: ""
     });
   }
 
@@ -72,7 +50,6 @@ export default function ProductCatalog({products, subcategoryId}) {
         <SidebarFilter
           onRatingFilterClick={handleRatingFilterClick}
           onPriceFilterClick={handlePriceFilterClick}
-          onGenreFilterClick={handleGenreFilterClick}
           onRestoreDefaultFiltersClick={handleRestoreDefaultFiltersClick}
         />
         <div className='product-catalog-container'>

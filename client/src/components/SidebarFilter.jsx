@@ -1,4 +1,4 @@
-export default function SidebarFilter({onRatingFilterClick, onPriceFilterClick, onGenreFilterClick, onRestoreDefaultFiltersClick}) {
+export default function SidebarFilter({onRatingFilterClick, onPriceFilterClick, onRestoreDefaultFiltersClick}) {
   return (
     <aside className='sidebar-filter-container'>
       <h3>Customer Ratings</h3>

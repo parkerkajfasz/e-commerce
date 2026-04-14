@@ -6,8 +6,8 @@ import SubHeader from "./SubHeader.jsx";
 export default function CategoryView() {
   const { category, subcategoryId } = useParams();
 
-  const [products, setProducts] = useState(null);
-  const [subCategories, setSubCategories] = useState(null);
+  const [products, setProducts] = useState([]);
+  const [subCategories, setSubCategories] = useState([]);
 
   useEffect(() => {
 

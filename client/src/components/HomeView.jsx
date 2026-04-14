@@ -3,7 +3,7 @@ import {ProductList} from "./ProductList.jsx";
 import { CATEGORY_SIZE, SUBCATEGORY_SIZE} from "../const/category-sizes.js";
 
 export default function HomeView() {
-  const [products, setProducts] = useState(null);
+  const [products, setProducts] = useState([]);
 
   useEffect(() => {
     fetch('/api/products')
@@ -11,32 +11,31 @@ export default function HomeView() {
       .then(data => setProducts(data));
   }, []);
 
-  if (products) {
-    const highestRatedList = getHighestRatingList(products);
-    const rndCategoryList = getRandomCategoryList(products);
-    const rndSubcategoryList = getRandomSubcategoryList(products);
-
+  if (products.length === 0) {
     return (
-      <main className='home-view-container'>
-        <div className='home-view-section'>
-          <h1>Highest Rated</h1>
-          <ProductList products={highestRatedList} />
-        </div>
-        <div className='home-view-section'>
-          <h1>{rndCategoryList[0].category_name}</h1>
-          <ProductList products={rndCategoryList} />
-        </div>
-        <div className='home-view-section'>
-          <h1>{rndSubcategoryList[0].sub_category_name}</h1>
-          <ProductList products={rndSubcategoryList} />
-        </div>
+      <main>
+        <p>Products loading...</p>
       </main>
     )
   }
 
+  const highestRatedList = getHighestRatingList(products);
+  const rndCategoryList = getRandomCategoryList(products);
+  const rndSubcategoryList = getRandomSubcategoryList(products);
   return (
-    <main>
-      <p>Products loading...</p>
+    <main className='home-view-container'>
+      <div className='home-view-section'>
+        <h1>Highest Rated</h1>
+        <ProductList products={highestRatedList} />
+      </div>
+      <div className='home-view-section'>
+        <h1>{rndCategoryList[0].category_name}</h1>
+        <ProductList products={rndCategoryList} />
+      </div>
+      <div className='home-view-section'>
+        <h1>{rndSubcategoryList[0].sub_category_name}</h1>
+        <ProductList products={rndSubcategoryList} />
+      </div>
     </main>
   )
 }
